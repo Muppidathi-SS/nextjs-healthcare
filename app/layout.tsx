@@ -8,7 +8,7 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "My Next App",
+  title: "HealthCare",
   description: "Learning Next.js",
 };
 
