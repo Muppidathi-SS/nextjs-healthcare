@@ -1,0 +1,16 @@
+Aug 15, 2026:
+
+Created the landing pages.
+Pending: 
+1. While Navigation improve the smooth
+2. Add funtionlity for previous card navingation.
+
+Aug 16, 2026:
+
+Created the Sign in and Sign up pages.
+Pending:
+1. Alraedy have an account text change the styles: cursor.
+2. chage the Focus mode styles like border color.
+3. fix the navigation of sign in and create account in landing page.
+4. Password eye icon funtionality
+5. password icons constant files

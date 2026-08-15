@@ -3,8 +3,10 @@
 import Image from "next/image";
 import { useState } from "react";
 import { LANDING_PAGES } from "@/constants/landing";
+import { useRouter } from "next/navigation";
 
 export default function Home() {
+  const router = useRouter();
   const [currentIndex, setCurrentIndex] = useState(0);
   const currentPage = LANDING_PAGES[currentIndex];
 
@@ -12,7 +14,7 @@ export default function Home() {
     if (currentIndex < LANDING_PAGES.length - 1) {
       setCurrentIndex((prev) => prev + 1);
     } else {
-      setCurrentIndex(0);
+      if (currentPage.buttonLabel === "Sign In") router.push("/signin");
     }
   };
 
@@ -52,8 +54,11 @@ export default function Home() {
           {currentPage.buttonLabel}
         </button>
         {currentPage.buttonSubLabel && (
-          <button className="border-2 border-[#075374] text-[#075374] px-2 py-3 text-[24px] w-90 rounded-xl font-medium cursor-pointer mt-4">
-            {currentPage.buttonSubLabel}
+          <button
+            className="border-2 border-[#075374] text-[#075374] px-2 py-3 text-[24px] w-90 rounded-xl font-medium cursor-pointer mt-4"
+            onClick={() => router.push("/signup")}
+          >
+            Create Account
           </button>
         )}
       </div>
