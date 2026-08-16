@@ -14,3 +14,11 @@ Pending:
 3. fix the navigation of sign in and create account in landing page.
 4. Password eye icon funtionality
 5. password icons constant files
+
+Aug 16, 2026:
+Created the top bar for home page.
+
+Pending:
+1. Create the constants file.
+2. Add notification alert in near icon.
+3. check the send icon

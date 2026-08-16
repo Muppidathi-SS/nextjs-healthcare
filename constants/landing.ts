@@ -1,5 +1,3 @@
-import { EyeIcon, LockKeyholeIcon, MailIcon, UserIcon } from "lucide-react";
-
 export const LANDING_PAGES = [
   {
     id: 1,
@@ -27,60 +25,3 @@ export const LANDING_PAGES = [
     buttonSubLabel: "Create Account",
   },
 ];
-
-export const SIGN_IN_PAGE = {
-  title: "Login",
-  description: "Please enter your email and password to access your account",
-  inputFields: [
-    {
-      id: 1,
-      type: "email",
-      placeholder: "Email",
-      primaryIcon: MailIcon,
-    },
-    {
-      id: 2,
-      type: "password",
-      placeholder: "Password",
-      primaryIcon: LockKeyholeIcon,
-      secondaryIcon: EyeIcon,
-    },
-  ],
-  buttonLabelName: "Sign In",
-  helperText: "Don't have an account?",
-};
-
-export const SIGN_UP_PAGE = {
-  title: "Create Account",
-  description: "Please enter your name, email, password to create your account",
-  inputFields: [
-    {
-      id: 1,
-      type: "text",
-      placeholder: "Name",
-      primaryIcon: UserIcon,
-    },
-    {
-      id: 2,
-      type: "email",
-      placeholder: "Email",
-      primaryIcon: MailIcon,
-    },
-    {
-      id: 3,
-      type: "password",
-      placeholder: "Set Password",
-      primaryIcon: LockKeyholeIcon,
-      secondaryIcon: EyeIcon,
-    },
-    {
-      id: 4,
-      type: "password",
-      placeholder: "Confirm Password",
-      primaryIcon: LockKeyholeIcon,
-      secondaryIcon: EyeIcon,
-    },
-  ],
-  buttonLabelName: "Sign Up",
-  helperText: "Already have an account?",
-};
