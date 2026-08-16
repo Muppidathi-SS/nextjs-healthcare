@@ -8,3 +8,31 @@ export const HEADER_SEARCH = {
   primaryIcon: SearchIcon,
   secondaryIcon: SendHorizontalIcon,
 };
+
+export const OVERVIEW = {
+  title: "Overview",
+  description:
+    "Connecting you with trusted specialists, modern care, and support across a growing network of healthcare branches. Thousands of patients choose Medic for reliable, compassionate care every day.",
+  metricsDetails: [
+    {
+      id: 1,
+      metricsCount: "500+",
+      metricsName: "Specialists",
+    },
+    {
+      id: 2,
+      metricsCount: "20+",
+      metricsName: "Branches",
+    },
+    {
+      id: 3,
+      metricsCount: "120+",
+      metricsName: "Doctors",
+    },
+    {
+      id: 4,
+      metricsCount: "20k+",
+      metricsName: "Patients serverd",
+    },
+  ],
+};
