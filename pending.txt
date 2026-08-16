@@ -22,3 +22,11 @@ Pending:
 1. Create the constants file.
 2. Add notification alert in near icon.
 3. check the send icon
+
+Aug 16, 2026:
+Creadted the card for show the Specialits.
+
+Pending:
+1. caheck all width set constant width for all.
+2. Check card next and previous styles liek aniamtion or automatically move the next cards
+3. https://www.svgrepo.com/collection/anatomy/ For Icons

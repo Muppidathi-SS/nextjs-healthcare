@@ -36,3 +36,10 @@ export const OVERVIEW = {
     },
   ],
 };
+
+export const SPECIALISTS = {
+  title: "Top Specialists",
+  description:
+    "Meet experienced healthcare professionals chosen for their expertise, patient-focused approach, and commitment to quality care. Find the right specialist for your needs and book your appointment with confidence.",
+  doctorCards: [],
+};
