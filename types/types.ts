@@ -9,3 +9,15 @@ export type InputField = {
   primaryIcon: LucideIcon;
   secondaryIcon?: LucideIcon | null;
 };
+
+export type DoctorCard = {
+  id?: number;
+  doctorName: string;
+  doctorDepartment: string;
+  doctorImage: string;
+  days: string;
+  time: string;
+  doctorContact: string;
+  doctorReview: number;
+  buttonLabelName: string;
+};

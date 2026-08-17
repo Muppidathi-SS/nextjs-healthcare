@@ -1,78 +1,80 @@
 "use client";
 
 import { SPECIALISTS } from "@/constants/home";
-import {
-  ChevronLeftCircle,
-  ChevronRightCircle,
-} from "lucide-react";
+import { ChevronLeftCircle, ChevronRightCircle } from "lucide-react";
+import { useState } from "react";
 import Card from "./Card";
 
-import { AnimatePresence, motion } from "framer-motion";
-import { useState } from "react";
-
 export default function Specialists() {
-  const cards = ["Dr Abc", "Dr bcd", "Dr hh", "Dr ghghg", "Dr dhsgdjgsh"];
-  const [startIndex, setStartIndex] = useState(0);
-  const [direction, setDirection] = useState(1);
-
+  const [currentPage, setCurrentPage] = useState(0);
+  const cards = SPECIALISTS.doctorCards;
   const cardsPerPage = 2;
-  const maxStartIndex = Math.max(0, cards.length - cardsPerPage);
-  const visibleCards = cards.slice(startIndex, startIndex + cardsPerPage);
 
-  const handleNext = () => {
-    setDirection(1);
-    setStartIndex((prev) => Math.min(prev + cardsPerPage, maxStartIndex));
-  };
-
-  const handlePrevious = () => {
-    setDirection(-1);
-    setStartIndex((prev) => Math.max(prev - cardsPerPage, 0));
-  };
+  const pages = Array.from(
+    { length: Math.ceil(cards.length / cardsPerPage) },
+    (_, index) =>
+      cards.slice(index * cardsPerPage, index * cardsPerPage + cardsPerPage),
+  );
 
   return (
-    <>
-      <div className="flex flex-col justify-center items-center mt-12">
-        <h1 className="text-[#075374] font-semibold text-[32px]">
-          {SPECIALISTS.title}
-        </h1>
-        <p className="text-[#88a2b2] text-[18px] w-350 text-center">
-          {SPECIALISTS.description}
-        </p>
-        <div className="flex items-center justify-center">
-          <button
-            onClick={handlePrevious}
-            disabled={startIndex === 0}
-            className="mx-4 h-15 w-15 text-[#075374] disabled:cursor-not-allowed disabled:opacity-30"
-          >
-            <ChevronLeftCircle className="h-full w-full" />
-          </button>
+    <section className="mt-12 flex flex-col items-center">
+      <h1 className="text-[32px] font-semibold text-[#075374]">
+        {SPECIALISTS.title}
+      </h1>
+      <p className="text-[#88a2b2] text-[18px] w-350 text-center">
+        {SPECIALISTS.description}
+      </p>
+      <div className="mt-6 flex items-center">
+        <button
+          onClick={() => setCurrentPage((page) => page - 1)}
+          disabled={currentPage === 0}
+          className="mx-4 h-12 w-12 text-[#075374] disabled:cursor-not-allowed disabled:opacity-30 cursor-pointer"
+        >
+          <ChevronLeftCircle className="h-full w-full" />
+        </button>
 
-          <div className="relative  overflow-hidden py-8">
-            <AnimatePresence initial={false} mode="wait">
-              <motion.div
-                key={startIndex}
-                initial={{ x: direction === 1 ? "100%" : "-100%", opacity: 0 }}
-                animate={{ x: 0, opacity: 1 }}
-                exit={{ x: direction === 1 ? "-100%" : "100%", opacity: 0 }}
-                transition={{ duration: 0.4, ease: "easeInOut" }}
-                className="flex gap-8"
+        <div className="w-350 py-5 overflow-hidden">
+          <div
+            className="flex transition-transform duration-500 ease-in-out"
+            style={{ transform: `translateX(-${currentPage * 100}%)` }}
+          >
+            {pages.map((page, pageIndex) => (
+              <div
+                key={pageIndex}
+                className="grid w-full shrink-0 grid-cols-2 gap-8"
               >
-                {visibleCards.map((item) => (
-                  <Card key={item} />
+                {page.map((doctor, index) => (
+                  <div
+                    key={doctor.id}
+                    className={`flex min-w-0 ${
+                      index % 2 === 0 ? "justify-start" : "justify-end"
+                    }`}
+                  >
+                    <Card
+                      id={doctor.id}
+                      doctorName={doctor.doctorName}
+                      doctorImage={doctor.doctorImage}
+                      doctorContact={doctor.doctorContact}
+                      doctorDepartment={doctor.doctorDepartment}
+                      doctorReview={doctor.doctorReview}
+                      time={doctor.time}
+                      days={doctor.days}
+                      buttonLabelName={SPECIALISTS.buttonLabelName}
+                    />
+                  </div>
                 ))}
-              </motion.div>
-            </AnimatePresence>
+              </div>
+            ))}
           </div>
-
-          <button
-            onClick={handleNext}
-            disabled={startIndex === maxStartIndex}
-            className="mx-4 h-15 w-15 text-[#075374] disabled:cursor-not-allowed disabled:opacity-30"
-          >
-            <ChevronRightCircle className="h-full w-full" />
-          </button>
         </div>
+        <button
+          onClick={() => setCurrentPage((page) => page + 1)}
+          disabled={currentPage === pages.length - 1}
+          className="mx-4 h-12 w-12 text-[#075374] disabled:cursor-not-allowed disabled:opacity-30 cursor-pointer"
+        >
+          <ChevronRightCircle className="h-full w-full" />
+        </button>
       </div>
-    </>
+    </section>
   );
 }

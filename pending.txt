@@ -30,3 +30,10 @@ Pending:
 1. caheck all width set constant width for all.
 2. Check card next and previous styles liek aniamtion or automatically move the next cards
 3. https://www.svgrepo.com/collection/anatomy/ For Icons
+
+Aug 17, 2026:
+Craeted Specialists
+
+Pending:
+1. Check doctorImage bg
+2. Next Previous styles
