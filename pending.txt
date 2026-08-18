@@ -37,3 +37,10 @@ Craeted Specialists
 Pending:
 1. Check doctorImage bg
 2. Next Previous styles
+
+Aug 17, 2026:
+Crearted Anatomy Lists
+
+Pending:
+1. Check all h and w for all parent div
+2. Check color set up

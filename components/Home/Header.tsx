@@ -18,7 +18,7 @@ export default function Header() {
           </div>
           <div className="flex flex-col text-white ml-4">
             <p className="text-[18px] font-thin text-gray-200">Good Morning</p>
-            <h1 className="font-medium text-[32px]">Zunaira Mughat</h1>
+            <h1 className="font-medium text-[32px]">Aadhi M</h1>
             <p className="text-[18px] font-thin text-gray-300">
               Your health, our priority.
             </p>
